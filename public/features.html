@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Comparison - Universal Media Downloader</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4a6bff;
+            --secondary: #7e5bef;
+            --accent: #ff6b6b;
+            --gold: #ffd700;
+            --dark: #1e1f3b;
+            --light: #f8f9ff;
+            --gradient: linear-gradient(135deg, #0f172a, #1e293b);
+            --free-gradient: linear-gradient(135deg, #ff6b6b, #8c1a1a);
+            --pro-gradient: linear-gradient(135deg, #1a2b8c, #4a6bff);
+        }
+        
+        body {
+            background: var(--gradient);
+            color: #e2e8f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+
+        .donate-box {
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+        }
+        
+        .donate-box p {
+            margin-bottom: 15px;
+        }
+
+        
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .logo i {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: white;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(74, 107, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(74, 107, 255, 0.6);
+        }
+
+
+        .cta-button_choice1 {
+            background: var(--primary);
+            color: white;
+            padding: 15px 80px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(74, 107, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 25px;
+        }
+        
+        .cta-button_choice1:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(74, 107, 255, 0.6);
+        }
+
+
+
+
+
+
+        .cta-button_choice2 {
+            background: var(--primary);
+            color: white;
+            padding: 15px 80px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration:solid;
+            background-color: #ce0000e8;
+
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 23px;
+        }
+        
+        .cta-button_choice2:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgb(255, 0, 0);
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            padding: 150px 0 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow 3s infinite alternate;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #cbd5e1;
+        }
+        
+        /* Comparison Section */
+        .comparison-section {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1px;
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: scaleIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .grid-header {
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            background: rgba(30, 41, 59, 0.7);
+        }
+        
+        .grid-cell {
+            padding: 15px;
+            text-align: center;
+            background: rgba(30, 41, 59, 0.7);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-cell {
+            text-align: left;
+            font-weight: 500;
+            background: rgba(15, 23, 42, 0.7);
+        }
+        
+        .pro-cell {
+            background: rgba(74, 107, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pro-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+        }
+        
+        .free-cell {
+            background: rgba(255, 107, 107, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .free-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+        }
+        
+        .grid-cell:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+        
+        .check-icon {
+            color: #3ddc84;
+            font-size: 1.5rem;
+        }
+        
+        .x-icon {
+            color: #ff6b6b;
+            font-size: 1.5rem;
+        }
+        
+        .feature-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Morpheus Section */
+        .morpheus-section {
+            padding: 80px 0;
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .morpheus-container {
+            position: relative;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .morpheus-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .morpheus-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .morpheus-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #cbd5e1;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .choice-button {
+            padding: 15px 40px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 2;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: none;
+            cursor: pointer;
+            width: 280px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        
+        .choice-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            animation: none;
+        }
+        
+        .pro-button {
+            background: var(--pro-gradient);
+            color: white;
+        }
+        
+        .free-button {
+            background: var(--free-gradient);
+            color: white;
+        }
+        
+        .button-sub {
+            font-size: 0.9rem;
+            font-weight: normal;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 60px 0 20px;
+            margin-top: auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .quote-box {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .quote-box p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 5px rgba(165, 180, 252, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(165, 180, 252, 0.8), 0 0 30px rgba(165, 180, 252, 0.6);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            }
+        }
+        
+        /* Staggered animations for grid cells */
+        .grid-cell {
+            animation: fadeInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .comparison-grid > div:nth-child(1) { animation-delay: 0.1s; }
+        .comparison-grid > div:nth-child(2) { animation-delay: 0.2s; }
+        .comparison-grid > div:nth-child(3) { animation-delay: 0.3s; }
+        .comparison-grid > div:nth-child(4) { animation-delay: 0.2s; }
+        .comparison-grid > div:nth-child(5) { animation-delay: 0.3s; }
+        .comparison-grid > div:nth-child(6) { animation-delay: 0.4s; }
+        .comparison-grid > div:nth-child(7) { animation-delay: 0.3s; }
+        .comparison-grid > div:nth-child(8) { animation-delay: 0.4s; }
+        .comparison-grid > div:nth-child(9) { animation-delay: 0.5s; }
+        .comparison-grid > div:nth-child(10) { animation-delay: 0.4s; }
+        .comparison-grid > div:nth-child(11) { animation-delay: 0.5s; }
+        .comparison-grid > div:nth-child(12) { animation-delay: 0.6s; }
+        .comparison-grid > div:nth-child(13) { animation-delay: 0.5s; }
+        .comparison-grid > div:nth-child(14) { animation-delay: 0.6s; }
+        .comparison-grid > div:nth-child(15) { animation-delay: 0.7s; }
+        .comparison-grid > div:nth-child(16) { animation-delay: 0.6s; }
+        .comparison-grid > div:nth-child(17) { animation-delay: 0.7s; }
+        .comparison-grid > div:nth-child(18) { animation-delay: 0.8s; }
+        .comparison-grid > div:nth-child(19) { animation-delay: 0.7s; }
+        .comparison-grid > div:nth-child(20) { animation-delay: 0.8s; }
+        .comparison-grid > div:nth-child(21) { animation-delay: 0.9s; }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .pro-button {
+                left: 30%;
+            }
+            
+            .free-button {
+                left: 70%;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+            
+            .grid-header {
+                display: none;
+            }
+            
+            .grid-cell {
+                grid-column: 1;
+                text-align: left;
+                position: relative;
+                padding-left: 120px;
+                min-height: 60px;
+            }
+            
+            .grid-cell::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                font-weight: bold;
+                width: 100px;
+                text-align: left;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.95);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .choice-button {
+                width: 100%;
+                max-width: 280px;
+                font-size: 1.2rem;
+                padding: 12px 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .choice-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-cloud-download-alt"></i>
+                <span>Universal Media Downloader</span>
+            </div>
+            </button>
+            <nav>
+                <ul id="menu">
+                    <li><a href="mainpage.html" class="active">Home</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="free.html">Free</a></li>
+                    <li><a href="pro.html">Pro</a></li>
+                    <li><a href="team.html">Team</a></li>
+                    <li><a href="donate.html" class="cta-button">Pay my college loan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Feature Comparison</h1>
+            <p>See the differences between our Pro and Community Edition to choose what's best for you</p>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pro Edition vs Community Edition</h2>
+                <p>All the features at a glance</p>
+            </div>
+            
+            <div class="comparison-grid">
+                <div class="grid-header">Feature</div>
+                <div class="grid-header">Pro Community</div>
+                <div class="grid-header">Community Edition</div>
+                
+                <div class="grid-cell feature-cell">
+                    <span class="feature-icon"><i class="fas fa-download"></i></span>
+                    Media duration(length in time)
+                </div>
+                <div class="grid-cell pro-cell">Unlimited</div>
+                <div class="grid-cell free-cell">if media duration is over 1 hour you can't download it</div>
+                
+                <div class="grid-cell feature-cell">
+                    <span class="feature-icon"><i class="fas fa-bolt"></i></span>
+                    Maximum Quality
+                </div>
+                <div class="grid-cell pro-cell">up to 8k if supported in the video</div>
+                <div class="grid-cell free-cell">1080p</div>
+                
+                <div class="grid-cell feature-cell">
+                    <span class="feature-icon"><i class="fas fa-tachometer-alt"></i></span>
+                    Download Speed
+                </div>
+                <div class="grid-cell pro-cell">Unlimited</div>
+                <div class="grid-cell free-cell">Unlimited</div>
+                
+
+                
+                <div class="grid-cell feature-cell">
+                    <span class="feature-icon"><i class="fas fa-ad"></i></span>
+                    In-App Ads
+                </div>
+                <div class="grid-cell pro-cell">No ads</div>
+                <div class="grid-cell free-cell">No ads</div>
+                
+                <div class="grid-cell feature-cell">
+                    <span class="feature-icon"><i class="fas fa-globe"></i></span>
+                    Supported Platforms
+                </div>
+                <div class="grid-cell pro-cell">All social media platforms and over 1800+ media websites</div>
+                <div class="grid-cell free-cell">The same as Pro</div>
+                
+                <div class="grid-cell feature-cell">
+                    <span class="feature-icon"><i class="fas fa-lock"></i></span>
+                    Private Videos
+                </div>
+                <div class="grid-cell pro-cell">Not accessible</div>
+                <div class="grid-cell free-cell">Not accessible</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Morpheus Section -->
+    <section class="morpheus-section">
+        <div class="container">
+            <div class="morpheus-container">
+                <div class="morpheus-content">
+                    <h3>the choice is yours</h3>
+                </div>
+                <div class="buttons-container">
+                                          <a href="pro.html" class="cta-button_choice1">
+                          <s>Pro Edition</s> comming soon  
+                      </a><a href="community.html" class="cta-button_choice2">
+                        <s>Community Edition</s> comming soon
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Universal Media Downloader</h3>
+                    <p>Download videos from over 1800 websites with ease. Available for Windows and Linux MacOS will come soon.</p>
+                    <div class="quote-box">
+                        <p>"If BUYING is OWNING then PIRACY is STEALING"</p>
+                        <p>I made this software to help people that are interested in downloading videos from internet for various reasons (editing, watching offline, sharing online). My goal is to get money to pay my college loan and leave my mom's basement to live independently</p>
+                    </div>
+                </div>              
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="mainpage.html">Home</a></li>
+                        <li><a href="pro.html">Pro Edition</a></li>
+                        <li><a href="free.html">Community Edition</a></li>
+                        <li><a href="team.html">Team</a></li>
+                    </ul>                  
+                    <div class="donate-box">
+                        <p>please help me pay my college loan and get out of my mom's basement</p>
+                        <a href="donate.html">
+                            <button class="cta-button" >Donate Now</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Universal Media Downloader sisitoki.inc</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('show');
+        }
+        
+        // Add data labels for mobile view
+        document.addEventListener('DOMContentLoaded', function() {
+            const features = document.querySelectorAll('.feature-cell');
+            const proCells = document.querySelectorAll('.pro-cell');
+            const freeCells = document.querySelectorAll('.free-cell');
+            
+            features.forEach((cell, index) => {
+                if (index > 0) { // Skip the header row
+                    proCells[index-1].setAttribute('data-label', 'Pro:');
+                    freeCells[index-1].setAttribute('data-label', 'Free:');
+                }
+            });
+            
+            // Add hover effect to grid cells
+            const gridCells = document.querySelectorAll('.grid-cell');
+            gridCells.forEach(cell => {
+                cell.addEventListener('mouseenter', () => {
+                    cell.style.transform = 'translateY(-5px)';
+                    cell.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+                    cell.style.zIndex = '2';
+                });
+                
+                cell.addEventListener('mouseleave', () => {
+                    cell.style.transform = '';
+                    cell.style.boxShadow = '';
+                    cell.style.zIndex = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
